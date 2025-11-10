@@ -1,87 +1,65 @@
-# Welcome to React Router!
+# Passkey Authentication Example
 
-A modern, production-ready template for building full-stack React applications using React Router.
+A sample implementation of passwordless authentication using Passkeys (WebAuthn).
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Overview
 
-## Features
+This project demonstrates how to implement passwordless authentication using biometric authentication or security keys.
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+- Implementation example using **SimpleWebAuthn**
+- Complete Passkey registration and authentication flows
+- Both client-side and server-side code examples
 
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Setup
 
 ```bash
+# 1. Install dependencies
 npm install
-```
 
-### Development
+# 2. Configure environment variables
+cp .env.example .env
 
-Start the development server with HMR:
-
-```bash
+# 3. Start development server
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The application will be available at `http://localhost:5173`.
 
-## Building for Production
+## How Passkey Authentication Works
 
-Create a production build:
+### Registration Flow
 
-```bash
-npm run build
-```
+1. User accesses the Passkey registration page
+2. Fetches challenge and options from `/api/passkey-registration-options`
+3. Creates a Passkey using WebAuthn API on the client
+4. Verifies and saves the Passkey via `/api/passkey-verifications`
 
-## Deployment
+### Authentication Flow
 
-### Docker Deployment
+1. User accesses the sign-in page
+2. Fetches challenge and options from `/api/passkey-authentication-options`
+3. Authenticates using WebAuthn API on the client
+4. Verifies the authentication via `/api/passkey-authentication`
 
-To build and run using Docker:
+## Key Files
 
-```bash
-docker build -t my-app .
+- [app/routes/passkey-registration.tsx](app/routes/passkey-registration.tsx) - Passkey registration page
+- [app/routes/signin.tsx](app/routes/signin.tsx) - Sign-in page
+- [app/routes/api.passkey-registration-options.ts](app/routes/api.passkey-registration-options.ts) - Registration options API
+- [app/routes/api.passkey-verifications.ts](app/routes/api.passkey-verifications.ts) - Registration verification API
+- [app/routes/api.passkey-authentication-options.ts](app/routes/api.passkey-authentication-options.ts) - Authentication options API
+- [app/routes/api.passkey-authentication.ts](app/routes/api.passkey-authentication.ts) - Authentication verification API
+- [app/helper/passkey.ts](app/helper/passkey.ts) - Passkey helper functions
 
-# Run the container
-docker run -p 3000:3000 my-app
-```
+## Scripts
 
-The containerized application can be deployed to any platform that supports Docker, including:
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Run production build
+- `npm run typecheck` - Run TypeScript type checking
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+## Notes
 
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+This is a demonstration project. For production use:
+- Replace the in-memory storage ([db.server.ts](app/db.server.ts)) with a proper database
+- Ensure Passkey credentials are stored securely

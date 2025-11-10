@@ -3,8 +3,8 @@ import type { Route } from "./+types/home";
 
 export function meta(_: Route.MetaArgs) {
 	return [
-		{ title: "Passkey example" },
-		{ name: "description", content: "Signin with passkey" },
+		{ title: "Passkey demo" },
+		{ name: "description", content: "passkey demo app" },
 	];
 }
 

@@ -1,5 +1,5 @@
 {
-  "name": "passkey-example",
+  "name": "passkey-demo",
   "private": true,
   "type": "module",
   "scripts": {
